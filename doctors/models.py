@@ -19,3 +19,25 @@ class Doctor(models.Model):
     def __str__(self):
         full_name = f"{self.user.first_name} {self.user.last_name}".strip()
         return full_name if full_name else self.user.username
+
+
+class DoctorAvailability(models.Model):
+    class DayOfWeek(models.IntegerChoices):
+        MONDAY = 0, 'Monday'
+        TUESDAY = 1, 'Tuesday'
+        WEDNESDAY = 2, 'Wednesday'
+        THURSDAY = 3, 'Thursday'
+        FRIDAY = 4, 'Friday'
+        SATURDAY = 5, 'Saturday'
+        SUNDAY = 6, 'Sunday'
+
+    doctor = models.ForeignKey(Doctor, on_delete=models.CASCADE, related_name='availability')
+    day_of_week = models.IntegerField(choices=DayOfWeek.choices)
+    start_time = models.TimeField()
+    end_time = models.TimeField()
+
+    class Meta:
+        ordering = ['doctor', 'day_of_week', 'start_time']
+
+    def __str__(self):
+        return f"{self.doctor} - {self.get_day_of_week_display()} from {self.start_time} to {self.end_time}"

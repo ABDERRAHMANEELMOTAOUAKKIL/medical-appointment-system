@@ -4,6 +4,8 @@ from patients.models import Patient
 from doctors.models import Doctor
 from django.core.exceptions import ValidationError
 # Create your models here.
+
+
 class Appointment(models.Model):
     class Status(models.TextChoices):
         PENDING = "PENDING", "Pending"
@@ -13,7 +15,7 @@ class Appointment(models.Model):
     patient = models.ForeignKey(Patient, on_delete=models.CASCADE, related_name='appointments')
     doctor = models.ForeignKey(Doctor, on_delete=models.CASCADE, related_name='appointments')
     appointment_date = models.DateTimeField()
-    appointment_time = models.DateTimeField()
+    appointment_time = models.TimeField()
     reason = models.TextField(blank=True, null=True)
     doctor_notes = models.TextField(blank=True, null=True)
     status = models.CharField(max_length=10, choices=Status.choices, default=Status.PENDING)
