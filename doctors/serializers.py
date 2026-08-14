@@ -19,7 +19,7 @@ class DoctorAvailabilitySerializer(serializers.ModelSerializer):
     class Meta:
         model = DoctorAvailability
         fields = ['id', 'doctor', 'doctor_name', 'day_of_week', 'day_name', 'start_time', 'end_time']
-        read_only_fields = ['id', 'doctor_name', 'day_name']
+        read_only_fields = ['id', 'doctor','doctor_name', 'day_name']
 
     def validate(self, attrs):
         start_time = attrs.get('start_time', self.instance.start_time if self.instance else None)
