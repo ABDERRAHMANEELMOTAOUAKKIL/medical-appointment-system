@@ -26,3 +26,18 @@ class RegisterSerializer(serializers.ModelSerializer):
         user.role = User.Roles.PATIENT
         user.save(update_fields=['role'])
         return user
+
+
+class UserSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = User
+        fields = (
+            'id',
+            'username',
+            'email',
+            'first_name',
+            'last_name',
+            'phone',
+            'role',
+        )
+        read_only_fields = ['id', 'role']
