@@ -4,12 +4,15 @@ from django.shortcuts import render
 from rest_framework import viewsets
 from appointments.models import Appointment
 from doctors.models import Doctor, DoctorAvailability
-from doctors.serializers import DoctorAvailabilitySerializer, DoctorSerializer
+from doctors.serializers import DoctorAvailabilitySerializer, DoctorCreateSerializer, DoctorSerializer
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.exceptions import ValidationError
 
 from rest_framework.decorators import action
 from rest_framework.response import Response
+from rest_framework.views import APIView
+from appointments.permissions import IsAdmin
+
 # Create your views here.
 
 
@@ -169,3 +172,23 @@ class DoctorAvailabilityViewSet(viewsets.ModelViewSet):
             'date': date,
             'available_slots': slots
         })
+
+
+class DoctorCreateView(APIView):
+
+    permission_classes = [IsAdmin]
+
+    def post(self, request):
+
+        serializer = DoctorCreateSerializer(
+            data=request.data
+        )
+
+        serializer.is_valid(raise_exception=True)
+
+        doctor = serializer.save()
+
+        return Response(
+            DoctorSerializer(doctor).data,
+            status=201
+        )

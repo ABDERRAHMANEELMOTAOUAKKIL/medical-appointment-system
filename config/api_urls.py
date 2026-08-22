@@ -1,7 +1,8 @@
+from django.urls import path
 from rest_framework.routers import DefaultRouter
 
 from appointments.views import AppointmentViewSet
-from doctors.views import DoctorAvailabilityViewSet, DoctorViewSet
+from doctors.views import DoctorAvailabilityViewSet, DoctorViewSet, DoctorCreateView
 from patients.views import PatientViewSet
 from specialties.views import SpecialtyViewSet
 
@@ -37,4 +38,12 @@ router.register(
     basename='availability'
 )
 
-urlpatterns = router.urls
+urlpatterns = [
+    path(
+        'doctors/create/',
+        DoctorCreateView.as_view(),
+        name='doctor-create'
+    )
+]
+
+urlpatterns += router.urls

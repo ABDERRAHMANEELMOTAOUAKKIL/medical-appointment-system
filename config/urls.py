@@ -34,6 +34,6 @@ urlpatterns = [
         name='token_refresh'
     ),
 
-    # path('api/auth/register/', RegisterViewSet.as_view(), name='register'),
+    path('api/auth/register/', RegisterViewSet.as_view(), name='register'),
     path('api/auth/', include('accounts.urls'))
 ]
